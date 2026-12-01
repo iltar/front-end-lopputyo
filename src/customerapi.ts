@@ -32,9 +32,7 @@ export function updateCustomer(customer: Customer, url: string) {
       throw new Error("Error when updating customer");
     }
     return response.json();
-  }
-
-  );
+  });
 }
 
 export function deleteCustomer(url: string) {

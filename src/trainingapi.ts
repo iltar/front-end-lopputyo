@@ -1,12 +1,14 @@
 import type { Training } from "./types";
 
 export function getTrainings() {
-  return fetch(import.meta.env.VITE_API_URL + "gettrainings").then((response) => {
-    if (!response.ok) {
-      throw new Error("Error when fetching trainings");
+  return fetch(import.meta.env.VITE_API_URL + "gettrainings").then(
+    (response) => {
+      if (!response.ok) {
+        throw new Error("Error when fetching trainings");
+      }
+      return response.json();
     }
-    return response.json();
-  });
+  );
 }
 
 export function addTraining(training: Training) {
@@ -23,7 +25,9 @@ export function addTraining(training: Training) {
 }
 
 export function deleteTraining(id: number) {
-  return fetch(import.meta.env.VITE_API_URL + "trainings/" + id, { method: "DELETE" }).then((response) => {
+  return fetch(import.meta.env.VITE_API_URL + "trainings/" + id, {
+    method: "DELETE"
+  }).then((response) => {
     if (!response.ok) {
       throw new Error("Error when deleting training");
     }

@@ -50,7 +50,7 @@ export default function AddTraining(props: addTrainingProps) {
   return (
     <>
       <Tooltip title="Add training">
-        <IconButton  onClick={handleClickOpen}>
+        <IconButton onClick={handleClickOpen}>
           <AddIcon />
         </IconButton>
       </Tooltip>

@@ -9,20 +9,20 @@ function App() {
   return (
     <Container maxWidth="lg">
       <AppBar position="static">
-        <Toolbar >
+        <Toolbar>
           <Typography variant="h5">
             Personal Trainer Scheduling System
           </Typography>
         </Toolbar>
       </AppBar>
-      <nav style={{textAlign: "center"}}>
-            <Typography variant="button" style={{ padding: 5 }}>
-              <Link to={"/"}>Customers</Link>
-            </Typography>
-            <Typography variant="button" style={{ padding: 5 }}>
-              <Link to={"/trainings"}>Trainings</Link>
-            </Typography>
-          </nav>
+      <nav style={{ textAlign: "center" }}>
+        <Typography variant="button" style={{ padding: 5 }}>
+          <Link to={"/"}>Customers</Link>
+        </Typography>
+        <Typography variant="button" style={{ padding: 5 }}>
+          <Link to={"/trainings"}>Trainings</Link>
+        </Typography>
+      </nav>
       <Outlet />
       <CssBaseline />
     </Container>
