@@ -7,6 +7,7 @@ import dayjs from "dayjs";
 import IconButton from "@mui/material/IconButton";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Snackbar from "@mui/material/Snackbar";
+import Tooltip from "@mui/material/Tooltip";
 
 export default function CustomerList() {
   const [trainings, setTrainings] = useState<Training[]>([]);
@@ -36,12 +37,16 @@ export default function CustomerList() {
       flex: 1,
       sortable: false,
       hideable: false,
-      renderCell: (params: GridRenderCellParams) => <IconButton
+      renderCell: (params: GridRenderCellParams) => (
+        <Tooltip title="Delete">
+          <IconButton
             aria-label="delete"
             onClick={() => handleDelete(params.row.id)}
           >
             <DeleteIcon color="error" />
           </IconButton>
+        </Tooltip>
+      )
     }
   ];
 
@@ -52,15 +57,15 @@ export default function CustomerList() {
   };
 
   const handleDelete = (id: number) => {
-      if (window.confirm("Are you sure?")) {
-        deleteTraining(id)
-          .then(() => {
-            fetchTrainings();
-            setShowDeleteMessage(true);
-          })
-          .catch((err) => console.error(err));
-      }
-    };
+    if (window.confirm("Are you sure?")) {
+      deleteTraining(id)
+        .then(() => {
+          fetchTrainings();
+          setShowDeleteMessage(true);
+        })
+        .catch((err) => console.error(err));
+    }
+  };
 
   useEffect(() => {
     fetchTrainings();
@@ -76,11 +81,11 @@ export default function CustomerList() {
         />
       </div>
       <Snackbar
-              open={showDeleteMessage}
-              message="Training deleted"
-              autoHideDuration={3000}
-              onClose={() => setShowDeleteMessage(false)}
-            />
+        open={showDeleteMessage}
+        message="Training deleted"
+        autoHideDuration={3000}
+        onClose={() => setShowDeleteMessage(false)}
+      />
     </>
   );
 }

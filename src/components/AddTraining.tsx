@@ -13,6 +13,8 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DateTimeField } from "@mui/x-date-pickers/DateTimeField";
 import dayjs from "dayjs";
+import Snackbar from "@mui/material/Snackbar";
+import Tooltip from "@mui/material/Tooltip";
 
 type addTrainingProps = {
   fetchCustomers: () => void;
@@ -21,6 +23,7 @@ type addTrainingProps = {
 
 export default function AddTraining(props: addTrainingProps) {
   const [open, setOpen] = useState<boolean>(false);
+  const [showAddedMessage, setShowAddedMessage] = useState<boolean>(false);
   const [training, setTraining] = useState<Training>({} as Training);
 
   const handleClickOpen = () => {
@@ -32,6 +35,7 @@ export default function AddTraining(props: addTrainingProps) {
   };
 
   const handleClose = () => {
+    setShowAddedMessage(true);
     setOpen(false);
   };
 
@@ -45,9 +49,11 @@ export default function AddTraining(props: addTrainingProps) {
 
   return (
     <>
-      <IconButton aria-label="new training" onClick={handleClickOpen}>
-        <AddIcon />
-      </IconButton>
+      <Tooltip title="Add training">
+        <IconButton  onClick={handleClickOpen}>
+          <AddIcon />
+        </IconButton>
+      </Tooltip>
       <Dialog open={open} onClose={handleClose}>
         <DialogTitle>
           New training for {props.customer.firstname} {props.customer.lastname}
@@ -95,6 +101,12 @@ export default function AddTraining(props: addTrainingProps) {
           <Button onClick={handleSubmit}>Save</Button>
         </DialogActions>
       </Dialog>
+      <Snackbar
+        open={showAddedMessage}
+        message="Training added"
+        autoHideDuration={3000}
+        onClose={() => setShowAddedMessage(false)}
+      />
     </>
   );
 }

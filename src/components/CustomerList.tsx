@@ -10,6 +10,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import Snackbar from "@mui/material/Snackbar";
 import EditCustomer from "./EditCustomer";
 import AddTraining from "./AddTraining";
+import Tooltip from "@mui/material/Tooltip";
 
 export default function CustomerList() {
   const [customers, setCustomers] = useState<Customer[]>([]);
@@ -32,12 +33,13 @@ export default function CustomerList() {
       renderCell: (params: GridRenderCellParams) => (
         <>
           <EditCustomer fetchCustomers={fetchCustomers} customer={params.row} />
-          <IconButton
-            aria-label="delete"
-            onClick={() => handleDelete(params.row._links.self.href)}
-          >
-            <DeleteIcon color="error" />
-          </IconButton>
+          <Tooltip title="Delete">
+            <IconButton
+              onClick={() => handleDelete(params.row._links.self.href)}
+            >
+              <DeleteIcon color="error" />
+            </IconButton>
+          </Tooltip>
           <AddTraining fetchCustomers={fetchCustomers} customer={params.row} />
         </>
       )

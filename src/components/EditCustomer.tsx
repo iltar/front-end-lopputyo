@@ -8,6 +8,7 @@ import { updateCustomer } from "../customerapi";
 import IconButton from "@mui/material/IconButton";
 import EditIcon from "@mui/icons-material/Edit";
 import CustomerForm from "./CustomerForm";
+import Tooltip from "@mui/material/Tooltip";
 
 type editCustomerProps = {
   fetchCustomers: () => void;
@@ -44,9 +45,11 @@ export default function EditCustomer(props: editCustomerProps) {
 
   return (
     <>
-      <IconButton aria-label="edit customer" onClick={handleClickOpen}>
-        <EditIcon />
-      </IconButton>
+      <Tooltip title="Edit">
+        <IconButton onClick={handleClickOpen}>
+          <EditIcon />
+        </IconButton>
+      </Tooltip>
       <Dialog open={open} onClose={handleClose}>
         <DialogTitle>Edit customer</DialogTitle>
         <CustomerForm customer={customer} setCustomer={setCustomer} />
