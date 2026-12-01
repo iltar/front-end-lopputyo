@@ -15,6 +15,10 @@ import { DateTimeField } from "@mui/x-date-pickers/DateTimeField";
 import dayjs from "dayjs";
 import Snackbar from "@mui/material/Snackbar";
 import Tooltip from "@mui/material/Tooltip";
+import Select, { type SelectChangeEvent } from "@mui/material/Select";
+import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
+import InputLabel from "@mui/material/InputLabel";
 
 type addTrainingProps = {
   fetchCustomers: () => void;
@@ -84,17 +88,23 @@ export default function AddTraining(props: addTrainingProps) {
               setTraining({ ...training, duration: parseInt(e.target.value) })
             }
           />
-          <TextField
+          <InputLabel id="activity">Activity</InputLabel>
+          <Select
             required
+            id="activity"
             margin="dense"
-            label="Activity"
             value={training.activity}
             fullWidth
             variant="standard"
-            onChange={(e) =>
-              setTraining({ ...training, activity: e.target.value })
+            onChange={(e: SelectChangeEvent) =>
+              setTraining({ ...training, activity: e.target.value as string })
             }
-          />
+          >
+            <MenuItem value={"Fitness"}>Fitness</MenuItem>
+            <MenuItem value={"Gym Training"}>Gym Training</MenuItem>
+            <MenuItem value={"Spinning"}>Spinning</MenuItem>
+            <MenuItem value={"Zumba"}>Zumba</MenuItem>
+          </Select>
         </DialogContent>
         <DialogActions>
           <Button onClick={handleClose}>Cancel</Button>
