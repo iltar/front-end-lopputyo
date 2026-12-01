@@ -22,6 +22,21 @@ export function addCustomer(customer: Customer) {
   });
 }
 
+export function updateCustomer(customer: Customer, url: string) {
+  return fetch(url, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(customer)
+  }).then((response) => {
+    if (!response.ok) {
+      throw new Error("Error when updating customer");
+    }
+    return response.json();
+  }
+
+  );
+}
+
 export function deleteCustomer(url: string) {
   return fetch(url, { method: "DELETE" }).then((response) => {
     if (!response.ok) {

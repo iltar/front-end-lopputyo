@@ -8,27 +8,38 @@ import type { GridRenderCellParams } from "@mui/x-data-grid";
 import IconButton from "@mui/material/IconButton";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Snackbar from "@mui/material/Snackbar";
+import EditCustomer from "./EditCustomer";
 
 export default function CustomerList() {
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [showDeleteMessage, setShowDeleteMessage] = useState<boolean>(false);
 
   const columns: GridColDef[] = [
-    { field: "firstname", headerName: "First Name", flex: 2, hideable: false},
+    { field: "firstname", headerName: "First Name", flex: 2, hideable: false },
     { field: "lastname", headerName: "Last Name", flex: 2, hideable: false },
     { field: "email", headerName: "Email", flex: 3 },
     { field: "phone", headerName: "Phone", flex: 2 },
     { field: "streetaddress", headerName: "Street Address", flex: 3 },
     { field: "postcode", headerName: "Post Code", flex: 2 },
     { field: "city", headerName: "City", flex: 2 },
-    { field: "_links.self.href", headerName: "", flex: 1, sortable: false, hideable: false, renderCell: (params: GridRenderCellParams) => (
-        <IconButton
-          aria-label="delete"
-          onClick={() => handleDelete(params.row._links.self.href)}
-        >
-          <DeleteIcon color="error" />
-        </IconButton>
-      ) }
+    {
+      field: "_links.self.href",
+      headerName: "",
+      flex: 2,
+      sortable: false,
+      hideable: false,
+      renderCell: (params: GridRenderCellParams) => (
+        <>
+          <EditCustomer fetchCustomers={fetchCustomers} customer={params.row} />
+          <IconButton
+            aria-label="delete"
+            onClick={() => handleDelete(params.row._links.self.href)}
+          >
+            <DeleteIcon color="error" />
+          </IconButton>
+        </>
+      )
+    }
   ];
 
   const fetchCustomers = () => {
@@ -54,8 +65,8 @@ export default function CustomerList() {
 
   return (
     <>
-    <AddCustomer fetchCustomers={fetchCustomers} />
-      <div style={{width: "100%", marginTop: 5}}>
+      <AddCustomer fetchCustomers={fetchCustomers} />
+      <div style={{ width: "100%", marginTop: 5 }}>
         <DataGrid
           rows={customers}
           columns={columns}
