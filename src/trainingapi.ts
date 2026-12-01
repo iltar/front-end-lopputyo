@@ -6,3 +6,12 @@ export function getTrainings() {
     return response.json();
   });
 }
+
+export function deleteTraining(id: number) {
+  return fetch(import.meta.env.VITE_API_URL + "trainings/" + id, { method: "DELETE" }).then((response) => {
+    if (!response.ok) {
+      throw new Error("Error when deleting training");
+    }
+    return response.json();
+  });
+}

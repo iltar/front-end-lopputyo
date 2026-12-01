@@ -2,11 +2,15 @@ import type { Training } from "../types";
 import { DataGrid } from "@mui/x-data-grid";
 import type { GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
 import { useEffect, useState } from "react";
-import { getTrainings } from "../trainingapi";
+import { deleteTraining, getTrainings } from "../trainingapi";
 import dayjs from "dayjs";
+import IconButton from "@mui/material/IconButton";
+import DeleteIcon from "@mui/icons-material/Delete";
+import Snackbar from "@mui/material/Snackbar";
 
 export default function CustomerList() {
   const [trainings, setTrainings] = useState<Training[]>([]);
+  const [showDeleteMessage, setShowDeleteMessage] = useState<boolean>(false);
 
   const columns: GridColDef[] = [
     {
@@ -29,10 +33,15 @@ export default function CustomerList() {
     {
       field: "id",
       headerName: "",
-      flex: 2,
+      flex: 1,
       sortable: false,
       hideable: false,
-      renderCell: (params: GridRenderCellParams) => <></>
+      renderCell: (params: GridRenderCellParams) => <IconButton
+            aria-label="delete"
+            onClick={() => handleDelete(params.row.id)}
+          >
+            <DeleteIcon color="error" />
+          </IconButton>
     }
   ];
 
@@ -41,6 +50,17 @@ export default function CustomerList() {
       .then((data) => setTrainings(data))
       .catch((err) => console.error(err));
   };
+
+  const handleDelete = (id: number) => {
+      if (window.confirm("Are you sure?")) {
+        deleteTraining(id)
+          .then(() => {
+            fetchTrainings();
+            setShowDeleteMessage(true);
+          })
+          .catch((err) => console.error(err));
+      }
+    };
 
   useEffect(() => {
     fetchTrainings();
@@ -55,6 +75,12 @@ export default function CustomerList() {
           getRowId={(row) => row.id}
         />
       </div>
+      <Snackbar
+              open={showDeleteMessage}
+              message="Training deleted"
+              autoHideDuration={3000}
+              onClose={() => setShowDeleteMessage(false)}
+            />
     </>
   );
 }
