@@ -21,3 +21,12 @@ export function addCustomer(customer: Customer) {
     return response.json();
   });
 }
+
+export function deleteCustomer(url: string) {
+  return fetch(url, { method: "DELETE" }).then((response) => {
+    if (!response.ok) {
+      throw new Error("Error when deleting customer");
+    }
+    return response.json();
+  });
+}
