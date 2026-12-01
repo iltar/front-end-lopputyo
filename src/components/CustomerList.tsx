@@ -3,6 +3,7 @@ import type { Customer } from "../types";
 import { DataGrid } from "@mui/x-data-grid";
 import type { GridColDef } from "@mui/x-data-grid";
 import { getCustomers } from "../customerapi";
+import AddCustomer from "./AddCustomer";
 
 export default function CustomerList() {
   const [customers, setCustomers] = useState<Customer[]>([]);
@@ -30,6 +31,7 @@ export default function CustomerList() {
 
   return (
     <>
+    <AddCustomer fetchCustomers={fetchCustomers} />
       <div style={{width: "100%", marginTop: 5}}>
         <DataGrid
           rows={customers}
