@@ -17,7 +17,6 @@ export type Customer = {
       href: string;
     };
   };
-  id?: number;
 };
 
 export type Training = {
@@ -25,16 +24,5 @@ export type Training = {
   duration: number;
   activity: string;
   id?: number;
-  customer?: Customer;
-  _links?: {
-    self: {
-      href: string;
-    };
-    training: {
-      href: string;
-    };
-    customer: {
-      href: string;
-    };
-  };
+  customer?: Customer | string;
 };

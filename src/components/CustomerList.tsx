@@ -9,6 +9,7 @@ import IconButton from "@mui/material/IconButton";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Snackbar from "@mui/material/Snackbar";
 import EditCustomer from "./EditCustomer";
+import AddTraining from "./AddTraining";
 
 export default function CustomerList() {
   const [customers, setCustomers] = useState<Customer[]>([]);
@@ -25,7 +26,7 @@ export default function CustomerList() {
     {
       field: "_links.self.href",
       headerName: "",
-      flex: 2,
+      flex: 3,
       sortable: false,
       hideable: false,
       renderCell: (params: GridRenderCellParams) => (
@@ -37,6 +38,7 @@ export default function CustomerList() {
           >
             <DeleteIcon color="error" />
           </IconButton>
+          <AddTraining fetchCustomers={fetchCustomers} customer={params.row} />
         </>
       )
     }
